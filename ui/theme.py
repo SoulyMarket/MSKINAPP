@@ -1,69 +1,93 @@
-"""Centralised colour palette and font sizes for the application."""
+"""Design system — Nebula Dark (violet / indigo palette)."""
 import customtkinter as ctk
 
 
 class Theme:
-    # Backgrounds
-    BG_DARK   = '#0d1117'
-    BG_MEDIUM = '#161b22'
-    BG_LIGHT  = '#21262d'
-    BG_CARD   = '#1c2128'
+    # ── Backgrounds ──────────────────────────────────────────────────────
+    BG_BASE   = '#0b0b1e'
+    BG_PANEL  = '#10102a'
+    BG_CARD   = '#15153a'
+    BG_RAISED = '#1c1c44'
+    BG_INPUT  = '#1e1e4e'
+    BG_HOVER  = '#26264e'
 
-    # Accents
-    ACCENT_BLUE   = '#58a6ff'
-    ACCENT_GREEN  = '#3fb950'
-    ACCENT_ORANGE = '#e3b341'
-    ACCENT_RED    = '#f85149'
-    ACCENT_PURPLE = '#bc8cff'
+    # ── Accents ──────────────────────────────────────────────────────────
+    VIOLET    = '#7c3aed'
+    VIOLET_LT = '#8b5cf6'
+    INDIGO    = '#4f46e5'
+    BLUE      = '#3b82f6'
+    CYAN      = '#06b6d4'
+    GREEN     = '#059669'
+    GREEN_LT  = '#10b981'
+    AMBER     = '#d97706'
+    AMBER_LT  = '#f59e0b'
+    RED       = '#dc2626'
 
-    # Text
-    TEXT_PRIMARY   = '#e6edf3'
-    TEXT_SECONDARY = '#8b949e'
-    TEXT_MUTED     = '#484f58'
+    # ── Text ─────────────────────────────────────────────────────────────
+    TEXT_1 = '#ede9fe'
+    TEXT_2 = '#8888bb'
+    TEXT_3 = '#44446a'
 
-    # Borders
-    BORDER = '#30363d'
+    # ── Borders ──────────────────────────────────────────────────────────
+    BORDER     = '#22224e'
+    BORDER_LIT = '#44449a'
 
-    # Fonts — initialised lazily by Theme.setup() once the root window exists
-    FONT_TITLE:   ctk.CTkFont = None  # type: ignore[assignment]
-    FONT_HEADING: ctk.CTkFont = None  # type: ignore[assignment]
-    FONT_BODY:    ctk.CTkFont = None  # type: ignore[assignment]
-    FONT_SMALL:   ctk.CTkFont = None  # type: ignore[assignment]
-    FONT_MONO:    ctk.CTkFont = None  # type: ignore[assignment]
-    FONT_MONO_SM: ctk.CTkFont = None  # type: ignore[assignment]
+    # ── Radii ────────────────────────────────────────────────────────────
+    R_SM = 6
+    R_MD = 10
+    R_LG = 14
+
+    # ── Fonts ────────────────────────────────────────────────────────────
+    FONT_TITLE   = None
+    FONT_HEADING = None
+    FONT_BODY    = None
+    FONT_SMALL   = None
+    FONT_LABEL   = None
+    FONT_MONO    = None
+    FONT_MONO_SM = None
+
+    # legacy aliases
+    ACCENT_BLUE    = VIOLET
+    ACCENT_GREEN   = GREEN_LT
+    ACCENT_ORANGE  = AMBER_LT
+    ACCENT_RED     = RED
+    ACCENT_PURPLE  = VIOLET_LT
+    TEXT_PRIMARY   = TEXT_1
+    TEXT_SECONDARY = TEXT_2
+    TEXT_MUTED     = TEXT_3
+    BORDER_LIT_OLD = BORDER_LIT
+    RADIUS_SM = R_SM
+    RADIUS_MD = R_MD
+    RADIUS_LG = R_LG
+    BG_DARK   = BG_BASE
+    BG_MEDIUM = BG_PANEL
+    BG_LIGHT  = BG_RAISED
 
     @classmethod
     def setup(cls) -> None:
-        """Create CTkFont objects. Must be called AFTER the root CTk window exists."""
-        cls.FONT_TITLE   = ctk.CTkFont(family='Segoe UI', size=22, weight='bold')
-        cls.FONT_HEADING = ctk.CTkFont(family='Segoe UI', size=14, weight='bold')
-        cls.FONT_BODY    = ctk.CTkFont(family='Segoe UI', size=12)
+        cls.FONT_TITLE   = ctk.CTkFont(family='Segoe UI', size=13, weight='bold')
+        cls.FONT_HEADING = ctk.CTkFont(family='Segoe UI', size=10, weight='bold')
+        cls.FONT_BODY    = ctk.CTkFont(family='Segoe UI', size=11)
         cls.FONT_SMALL   = ctk.CTkFont(family='Segoe UI', size=10)
-        cls.FONT_MONO    = ctk.CTkFont(family='Consolas', size=11)
-        cls.FONT_MONO_SM = ctk.CTkFont(family='Consolas', size=9)
-
-    # Corner radii
-    RADIUS_SM = 6
-    RADIUS_MD = 10
-    RADIUS_LG = 14
+        cls.FONT_LABEL   = ctk.CTkFont(family='Segoe UI', size=9,  weight='bold')
+        cls.FONT_MONO    = ctk.CTkFont(family='Consolas',  size=11)
+        cls.FONT_MONO_SM = ctk.CTkFont(family='Consolas',  size=9)
 
     @classmethod
-    def card(cls, master, **kwargs):
-        """Return a styled card frame."""
+    def card(cls, master, **kw):
         return ctk.CTkFrame(
             master,
             fg_color=cls.BG_CARD,
             border_color=cls.BORDER,
             border_width=1,
-            corner_radius=cls.RADIUS_MD,
-            **kwargs,
+            corner_radius=cls.R_MD,
+            **kw,
         )
 
     @classmethod
-    def section_label(cls, master, text: str):
+    def section_label(cls, master, text: str, color: str = None):
         return ctk.CTkLabel(
-            master,
-            text=text,
+            master, text=text,
             font=cls.FONT_HEADING,
-            text_color=cls.TEXT_SECONDARY,
+            text_color=color or cls.TEXT_2,
         )
